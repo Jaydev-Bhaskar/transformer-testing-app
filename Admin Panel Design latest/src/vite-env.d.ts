@@ -3,6 +3,8 @@
 interface ImportMetaEnv {
   readonly VITE_API_URL: string;
   readonly VITE_SOCKET_URL: string;
+  readonly VITE_COMPANY_NAME: string;
+  readonly VITE_COMPANY_SHORT_NAME: string;
 }
 
 interface ImportMeta {

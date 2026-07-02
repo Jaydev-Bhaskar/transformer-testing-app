@@ -35,11 +35,11 @@ export function AdminSidebar({ activeView, setActiveView }: AdminSidebarProps) {
       if (!token) return;
       try {
         const [resCores, resTransformers] = await Promise.all([
-          axios.get(`${import.meta.env.VITE_API_URL || 'http://localhost:5001/api'}/failed-cores/count`, { 
+          axios.get(`/failed-cores/count`, { 
             withCredentials: true,
             headers: { 'Authorization': token ? `Bearer ${token}` : '' }
           }),
-          axios.get(`${import.meta.env.VITE_API_URL || 'http://localhost:5001/api'}/failed-transformers/count`, { 
+          axios.get(`/failed-transformers/count`, { 
             withCredentials: true,
             headers: { 'Authorization': token ? `Bearer ${token}` : '' }
           })

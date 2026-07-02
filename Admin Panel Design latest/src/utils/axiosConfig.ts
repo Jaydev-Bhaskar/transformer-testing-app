@@ -4,6 +4,9 @@ import axios from 'axios';
 axios.defaults.withCredentials = true;
 let baseURL = import.meta.env.VITE_API_URL || 'http://localhost:5001/api';
 
+if (import.meta.env.PROD && typeof window !== 'undefined' && window.location.protocol.startsWith('http')) {
+  baseURL = `${window.location.origin}/api`;
+}
 // Auto-append /api if it's missing from the production environment variable
 if (baseURL && !baseURL.endsWith('/api')) {
   baseURL = baseURL.endsWith('/') ? `${baseURL}api` : `${baseURL}/api`;
