@@ -12,7 +12,7 @@ log.transports.file.level = 'info';
 dotenv.config({ path: path.join(__dirname, '.env') });
 
 // Force Express to use a dynamic port so we don't crash on EADDRINUSE
-process.env.PORT = 0;
+process.env.OVERRIDE_PORT = 0;
 
 let mainWindow = null;
 
@@ -40,7 +40,7 @@ function createWindow () {
   const loadFrontend = () => {
     const port = server.address().port;
     console.log(`Electron detected Express running on dynamically assigned port ${port}`);
-    mainWindow.loadURL(`http://localhost:${port}`).catch((err) => {
+    mainWindow.loadURL(`http://127.0.0.1:${port}`).catch((err) => {
       console.error("Failed to load React frontend:", err);
       mainWindow.loadFile(path.join(__dirname, 'assets', 'error.html'));
     });

@@ -7,7 +7,7 @@ const helmet = require('helmet');
 const rateLimit = require('express-rate-limit');
 const mongoSanitize = require('express-mongo-sanitize');
 
-const PORT = process.env.PORT || 3002;
+const PORT = process.env.OVERRIDE_PORT || process.env.PORT || 3002;
 const uri = process.env.MONGO_URL;
 
 // --- RATE LIMITERS ---
@@ -102,7 +102,7 @@ const protectionTestRoutes = require('./routes/protectionTestRoutes');
 const allowedOrigins = process.env.ALLOWED_ORIGINS ? process.env.ALLOWED_ORIGINS.split(',') : ['http://localhost:3000', 'http://localhost:5001', 'http://127.0.0.1:3000'];
 app.use(cors({
   origin: function (origin, callback) {
-    if (!origin || allowedOrigins.includes(origin) || origin === "http://localhost" || origin.startsWith("http://localhost:")) {
+    if (!origin || allowedOrigins.includes(origin) || origin === "http://localhost" || origin.startsWith("http://localhost:") || origin.startsWith("http://127.0.0.1:")) {
       return callback(null, true);
     }
     return callback(new Error('Not allowed by CORS'));
@@ -882,7 +882,7 @@ const server = http.createServer(app);
 const io = new Server(server, {
   cors: {
     origin: function (origin, callback) {
-      if (!origin || allowedOrigins.includes(origin) || origin.startsWith("http://localhost")) {
+      if (!origin || allowedOrigins.includes(origin) || origin.startsWith("http://localhost") || origin.startsWith("http://127.0.0.1:")) {
         return callback(null, true);
       }
       callback(new Error("Not allowed by CORS"));
